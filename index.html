@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineNexus - Descarga de Películas Futurista</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="grid-overlay"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>CineNexus</span>
+                <div class="logo-glow"></div>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-category="all"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#" class="nav-link" data-category="action"><i class="fas fa-bolt"></i> Acción</a>
+                <a href="#" class="nav-link" data-category="scifi"><i class="fas fa-rocket"></i> Sci-Fi</a>
+                <a href="#" class="nav-link" data-category="thriller"><i class="fas fa-skull"></i> Thriller</a>
+                <a href="#" class="nav-link" data-category="drama"><i class="fas fa-masks-theater"></i> Drama</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar películas...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="glow-text">Descarga</span>
+                <span class="gradient-text">Películas</span>
+            </h1>
+            <p class="hero-subtitle">La colección más futurista del universo cinematográfico</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalMovies">0</span>
+                    <span class="stat-label">Películas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4K</span>
+                    <span class="stat-label">Ultra HD</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Descargas</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cards">
+                <div class="float-card card-1"></div>
+                <div class="float-card card-2"></div>
+                <div class="float-card card-3"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filter-group">
+                <label class="filter-label"><i class="fas fa-filter"></i> Género</label>
+                <select class="filter-select" id="genreFilter">
+                    <option value="all">Todos los géneros</option>
+                    <option value="action">Acción</option>
+                    <option value="scifi">Ciencia Ficción</option>
+                    <option value="thriller">Thriller</option>
+                    <option value="drama">Drama</option>
+                    <option value="comedy">Comedia</option>
+                    <option value="horror">Terror</option>
+                    <option value="adventure">Aventura</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label"><i class="fas fa-calendar"></i> Año</label>
+                <select class="filter-select" id="yearFilter">
+                    <option value="all">Todos los años</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label"><i class="fas fa-star"></i> Calidad</label>
+                <select class="filter-select" id="qualityFilter">
+                    <option value="all">Todas</option>
+                    <option value="4k">4K UHD</option>
+                    <option value="1080p">1080p Full HD</option>
+                    <option value="720p">720p HD</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label"><i class="fas fa-sort"></i> Ordenar</label>
+                <select class="filter-select" id="sortFilter">
+                    <option value="rating">Mejor valoradas</option>
+                    <option value="year">Más recientes</option>
+                    <option value="downloads">Más descargadas</option>
+                    <option value="title">A-Z</option>
+                </select>
+            </div>
+
+            <button class="reset-filters" id="resetFilters">
+                <i class="fas fa-undo"></i> Reiniciar
+            </button>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="content-header">
+            <h2 class="section-title">
+                <i class="fas fa-fire"></i>
+                <span>Películas Destacadas</span>
+                <div class="title-line"></div>
+            </h2>
+            <div class="results-count">
+                <span id="resultsCount">0</span> películas encontradas
+            </div>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid"></div>
+
+        <div class="loading-state" id="loadingState">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <p>Cargando películas del futuro...</p>
+        </div>
+
+        <div class="no-results" id="noResults">
+            <i class="fas fa-satellite-dish"></i>
+            <h3>No se encontraron películas</h3>
+            <p>Intenta con otros filtros de búsqueda</p>
+        </div>
+    </main>
+
+    <div class="modal" id="movieModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-body">
+                <div class="modal-poster">
+                    <img src="" alt="" id="modalPoster">
+                    <div class="poster-overlay">
+                        <div class="quality-badge" id="modalQuality"></div>
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span class="modal-year" id="modalYear"></span>
+                        <span class="modal-duration" id="modalDuration"></span>
+                        <span class="modal-rating" id="modalRating"></span>
+                    </div>
+                    <div class="modal-genres" id="modalGenres"></div>
+                    <p class="modal-description" id="modalDescription"></p>
+                    
+                    <div class="modal-details">
+                        <div class="detail-item">
+                            <i class="fas fa-director"></i>
+                            <div>
+                                <span class="detail-label">Director</span>
+                                <span class="detail-value" id="modalDirector"></span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="detail-label">Reparto</span>
+                                <span class="detail-value" id="modalCast"></span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <span class="detail-label">Idioma</span>
+                                <span class="detail-value" id="modalLanguage"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-options">
+                        <h3>Opciones de Descarga</h3>
+                        <div class="download-links" id="downloadLinks"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="download-modal" id="downloadModal">
+        <div class="download-content">
+            <div class="download-header">
+                <i class="fas fa-download"></i>
+                <h3>Descargando</h3>
+                <span id="downloadFileName"></span>
+            </div>
+            <div class="download-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="progressPercent">0%</span>
+                    <span id="progressSpeed">0 MB/s</span>
+                </div>
+                <div class="progress-details">
+                    <span id="progressDownloaded">0 MB</span>
+                    <span>/</span>
+                    <span id="progressTotal">0 MB</span>
+                </div>
+            </div>
+            <div class="download-actions">
+                <button class="btn-pause" id="pauseDownload"><i class="fas fa-pause"></i> Pausar</button>
+                <button class="btn-cancel" id="cancelDownload"><i class="fas fa-times"></i> Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><i class="fas fa-film"></i><span>CineNexus</span></div>
+                <p>La plataforma más futurista para descargar películas</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#">Últimas películas</a></li>
+                    <li><a href="#">Más descargadas</a></li>
+                    <li><a href="#">Próximos estrenos</a></li>
+                    <li><a href="#">Premium</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="#">Ayuda</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">Términos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <div class="newsletter">
+                    <input type="email" placeholder="Tu email...">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 CineNexus. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

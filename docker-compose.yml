@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  cinenexus:
+    build: .
+    container_name: cinenexus
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # Montar la carpeta de películas del VPS
+      - /DATA/Storage/Juegos2/Peliculas1:/DATA/Storage/Juegos2/Peliculas1:ro
+    environment:
+      - TZ=America/Mexico_City
+      - PYTHONUNBUFFERED=1
+    labels:
+      - "com.casaos.appinfo.name=CineNexus"
+      - "com.casaos.appinfo.description=Web de descarga de películas futurista"
+      - "com.casaos.appinfo.icon=https://cdn-icons-png.flaticon.com/512/2866/2866338.png"

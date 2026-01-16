@@ -1,0 +1,180 @@
+
+╔═══════════════════════════════════════════════════════════════════════╗
+║                 🚀 INICIO RÁPIDO - CineNexus en CasaOS                 ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📦 ARCHIVOS DEL PROYECTO:
+$(echo "$files" | sed 's/^/   /')
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 OPCIÓN 1: DESPLIEgue AUTOMÁTICO (Recomendado)
+
+1. Copia la carpeta cinenexus a tu servidor CasaOS:
+   
+   Desde tu máquina local:
+   scp -r cinenexus/ usuario@tu-ip-casaos:/ruta/apps/
+
+2. Entra por SSH a tu servidor:
+   ssh usuario@tu-ip-casaos
+
+3. Navega a la carpeta:
+   cd /ruta/apps/cinenexus
+
+4. Ejecuta el script de despliegue:
+   ./deploy.sh
+
+5. Sigue las instrucciones en pantalla
+
+6. ¡Listo! Accede desde: http://tu-ip:8080
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 OPCIÓN 2: DESPLIEGUE MANUAL
+
+1. Copia los archivos al servidor
+
+2. Navega a la carpeta:
+   cd /ruta/donde/copiaste/cinenexus
+
+3. Crea el archivo docker-compose.yml:
+   
+cat > docker-compose.yml <<'EOF'
+version: '3.8'
+
+services:
+  cinenexus:
+    image: nginx:alpine
+    container_name: cinenexus
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./styles.css:/usr/share/nginx/html/styles.css:ro
+      - ./app.js:/usr/share/nginx/html/app.js:ro
+      - ./data.js:/usr/share/nginx/html/data.js:ro
+    labels:
+      - "com.casaos.appinfo.name=CineNexus"
+      - "com.casaos.appinfo.icon=https://cdn-icons-png.flaticon.com/512/2866/2866338.png"
+EOF
+
+4. Levanta el contenedor:
+   docker-compose up -d
+
+5. Accede desde: http://tu-ip:8080
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 OPCIÓN 3: DESDE LA INTERFAZ WEB DE CASAOS
+
+1. Abre tu navegador y ve a: http://tu-ip-casaos
+
+2. Inicia sesión en CasaOS
+
+3. Ve a "Apps" → "App Store"
+
+4. Busca "Custom App" o "Docker Compose"
+
+5. Crea una nueva app con esta configuración:
+
+   Nombre: CineNexus
+   Imagen: nginx:alpine
+   Puerto: 8080:80
+   
+   Volúmenes (monta estos archivos):
+   - ./index.html → /usr/share/nginx/html/index.html
+   - ./styles.css → /usr/share/nginx/html/styles.css
+   - ./app.js → /usr/share/nginx/html/app.js
+   - ./data.js → /usr/share/nginx/html/data.js
+
+6. Click en "Deploy" o "Install"
+
+7. ¡Listo! Busca el icono de CineNexus en tu dashboard
+
+═══════════════════════════════════════════════════════════════════════
+
+🔧 COMANDOS ÚTILES:
+
+# Ver si el contenedor está corriendo
+docker ps | grep cinenexus
+
+# Ver los logs
+docker logs -f cinenexus
+
+# Ver las últimas 50 líneas de log
+docker logs --tail 50 cinenexus
+
+# Reiniciar el contenedor
+docker restart cinenexus
+
+# Detener el contenedor
+docker stop cinenexus
+
+# Eliminar el contenedor
+docker rm -f cinenexus
+
+# Verificar el puerto
+sudo lsof -i :8080
+
+# Entrar al contenedor (para debug)
+docker exec -it cinenexus sh
+
+═══════════════════════════════════════════════════════════════════════
+
+📝 ACTUALIZAR LA APP:
+
+1. Edita los archivos (data.js, styles.css, etc.)
+   nano data.js
+
+2. Reinicia el contenedor
+   docker restart cinenexus
+
+O desde CasaOS UI:
+Apps → CineNexus → Restart
+
+═══════════════════════════════════════════════════════════════════════
+
+🐛 SOLUCIÓN DE PROBLEMAS:
+
+❌ "Port already in use"
+   → Cambia el puerto en docker-compose.yml (ej: 9090:80)
+
+❌ "Cannot connect to Docker daemon"
+   → Asegúrate de que Docker está corriendo:
+     sudo systemctl status docker
+
+❌ "Permission denied"
+   → Da permisos a los archivos:
+     chmod -R 755 /ruta/a/cinenexus
+
+❌ "404 Not Found"
+   → Verifica que los archivos están montados correctamente:
+     docker exec cinenexus ls -la /usr/share/nginx/html/
+
+❌ La página no carga bien
+   → Limpia el cache del navegador (Ctrl+Shift+R)
+   → Verifica los logs: docker logs cinenexus
+
+═══════════════════════════════════════════════════════════════════════
+
+🎨 PERSONALIZACIÓN:
+
+• Cambiar colores: Editar styles.css (líneas 8-18)
+• Agregar películas: Editar data.js
+• Cambiar el título: Editar index.html (línea 9)
+• Modificar descripción: Editar README.md
+
+═══════════════════════════════════════════════════════════════════════
+
+📚 MÁS INFORMACIÓN:
+
+• Guía completa: CASAOS_GUIDE.md
+• Documentación: README.md
+
+═══════════════════════════════════════════════════════════════════════
+
+🎉 ¡DISFRUTA CINENEXUS EN TU CASAOS!
+
+Una vez desplegado, tendrás acceso 24/7 a tu web de películas
+con el diseño futurista más cool del universo.
